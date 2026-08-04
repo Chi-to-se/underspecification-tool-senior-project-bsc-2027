@@ -35,6 +35,13 @@ To detect underspecification, we extract the top contributing regions of an imag
 - **SHAP (SHapley Additive exPlanations)**: Calculates Shapley values for image segments (obtained via SLIC segmentation) to distribute credit fairly among features.
 
 ### 3.3 LLM Image Captioning Analysis
+Before got suitable LLM for image captioning analysis, we test LLM consistency to find suitable LLM for this task.
+
+Spreadsheets : [LINK](https://canva.link/szne6yqddwpmso4)
+
+Detailed Slide : [LINK](https://docs.google.com/spreadsheets/d/1WLdEysS-m88dJfvUodKeV3mse8yT3dP2/edit?usp=sharing&ouid=105163010460068616250&rtpof=true&sd=true)
+
+Found that `gemma4:12b` is suitable for this project.
 Visual overlays (showing positive/negative masks) are generated and sent to a local LLM via Ollama (`gemma4:12b`). The LLM reads the overlay image in a multi-turn conversation:
 1. **Round 1**: Receives task instructions and prompt context.
 2. **Round 2**: Evaluates the image containing the raw image and masks, then lists the recognized positive/negative feature sets (e.g., "Positive: dog muzzle, ears; Negative: background grass").
